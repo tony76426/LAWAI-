@@ -1399,12 +1399,19 @@ window.LAWAI_ANALYTICS = Object.assign({enabled: true}, window.LAWAI_ANALYTICS |
   const pageId = script ? script.getAttribute('data-page') : '';
   const events = new Set(['cta_click', 'contact_click', 'ai_start', 'ai_complete',
     'task_success', 'appointment_success', 'lawyer_send_success', 'pdf_download', 'pdf_error']);
-  const flows = new Set(['navigation', 'telephone', 'line', 'email', 'chat', 'report', 'task', 'appointment']);
+  const flows = new Set(['navigation', 'telephone', 'line', 'email', 'chat', 'report', 'task', 'appointment', 'directions']);
+  // Keep existing GTM triggers; map one legacy event to one canonical GA4 name in GTM.
+  const canonicalNames = {telephone:'click_phone', line:'click_line', email:'click_email', directions:'click_directions'};
+  function canonicalEvent(eventName, flow) {
+    if (eventName === 'contact_click') return canonicalNames[flow] || 'contact_click';
+    if (eventName === 'appointment_success' || eventName === 'lawyer_send_success') return 'generate_lead';
+    return eventName;
+  }
   function track(eventName, flow) {
     if (!window.LAWAI_ANALYTICS || window.LAWAI_ANALYTICS.enabled !== true) return;
     if (!events.has(eventName) || !flows.has(flow)) return;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event: 'lawai_' + eventName, lawai_flow: flow, lawai_page: pageId});
+    window.dataLayer.push({event: 'lawai_' + eventName, analytics_event: canonicalEvent(eventName, flow), site_brand: 'lawai', lawai_flow: flow, lawai_page: pageId});
   }
   async function request(url, options, timeoutMs) {
     const controller = new AbortController();
@@ -1426,7 +1433,8 @@ window.LAWAI_ANALYTICS = Object.assign({enabled: true}, window.LAWAI_ANALYTICS |
     const href = a.getAttribute('href') || '';
     if (/^tel:/i.test(href)) track('contact_click', 'telephone');
     else if (/^mailto:/i.test(href)) track('contact_click', 'email');
-    else if (/^https:\/\/(?:line\.me|page\.line\.me)\//i.test(href)) track('contact_click', 'line');
+    else if (/^https:\/\/(?:line\.me|page\.line\.me|lin\.ee|line\.naver\.jp)\//i.test(href)) track('contact_click', 'line');
+    else if (/^https:\/\/(?:maps\.app\.goo\.gl\/|maps\.google\.com\/|(?:www\.)?google\.com\/maps(?:\/|\?|$))/i.test(href)) track('contact_click', 'directions');
     else if (a.matches('.main-ai-btn,.feature-link,.cta-button,.nav-card')) track('cta_click', 'navigation');
   });
   document.addEventListener('keydown', function (event) {
