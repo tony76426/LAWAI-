@@ -12,7 +12,7 @@
   "display": "standalone",
   "orientation": "portrait",
 
-  "theme_color": "transparent",
+  "theme_color": "#FFFFFF",
   "background_color": "#FFFFFF",
 
   "categories": ["productivity", "utilities", "business"],
