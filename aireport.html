@@ -63,27 +63,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script src="lawai_config.js" defer></script>
 <script src="lawai_runtime.js" defer data-page="p002"></script>
-<style>
-#opinionDocument {scroll-margin-top:54px}
-#lawyerModal, .report-help, #sendStatus {color:#19395d;font-family:"Noto Sans TC",sans-serif;line-height:1.7;box-sizing:border-box}
-#lawyerModal {width:min(92vw,540px);max-height:90vh;max-height:90dvh;padding:22px;border:1px solid #d9e1e9;border-radius:18px;background:white;overscroll-behavior:contain;margin:auto;text-align:left}
-#lawyerModal::backdrop {background:rgba(13,40,68,.45)}
-#lawyerModal h2 {font:700 21px "Noto Serif TC",serif;margin:0;color:#19395d}
-#lawyerModal p,#lawyerModal label,.report-help p {font-size:14px;margin:10px 0 5px;line-height:1.7}
-#lawyerModal label {display:block;font-weight:600}
-#lawyerModal :is(input:not([type=checkbox]),select,textarea) {display:block;width:100%;max-width:100%;min-height:42px;height:auto;box-sizing:border-box;padding:9px 11px;margin:0;border-radius:10px;border:1px solid #b9c9d9;color:#173350;background:#fafcfe;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
-#lawyerModal #shareConsent {width:18px;height:18px;vertical-align:middle;accent-color:#19395d;margin:0 8px 0 0}
-#lawyerModal .share-buttons {display:flex;justify-content:flex-end;gap:10px;margin:18px 0 0}
-#lawyerModal button,.report-help button {width:auto;min-height:44px;font-size:15px;font-weight:700;padding:10px 18px;border-radius:24px;background:#19395d;color:white;border:1px solid #19395d;margin:0}
-#lawyerModal button[type=button],.report-help button {color:#19395d;background:white;border-color:#c99d4a}
-.report-help {border:1px solid #dfcfad;border-radius:16px;padding:15px 20px;background:#fffdfa;margin:0 4px 18px;text-align:left}
-.report-help summary {font-weight:700;cursor:pointer;overflow-wrap:anywhere}
-.report-help a {font-size:14px;display:inline-block;padding:9px;color:#19395d}
-#sendStatus {position:fixed;bottom:16px;right:4vw;max-width:92vw;background:#f4f9ff;padding:14px;border-radius:14px;box-shadow:0 2px 16px #16365e22;z-index:9999;cursor:pointer}
-#aiDisclaimerModal {overflow:auto}
-#aiDisclaimerModal>div {box-sizing:border-box}
-@media print {.report-help,#sendStatus,#lawyerModal {display:none!important}}
-</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -103,7 +82,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="wrapper" id="pdfContent">
 <div class="card">
 <h1><span class="material-icons">auto_awesome</span> 線上生成式法律意見書</h1>
-<p class="subtitle">說說發生了什麼，回答三個問題，取得下一步建議與證據清單。也可以<a href="lawreserve.html" style="color:inherit">直接聯絡律師</a>。</p>
+<p class="subtitle">先描述你的狀況，我們會協助整理重點、評估方向，最後再判斷是否需要正式法律行動。</p>
 <div class="hero-highlights">
 <div class="hero-pill">
 <span class="material-icons">check_circle</span><span>不需要懂法律</span>
@@ -168,7 +147,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="faq-item" style="margin-top:14px;">
 <h3 style="font-size:16px;font-weight:700;color:#111827;margin:0 0 6px;">Q4：生成意見書後，我可以怎麼做下一步？</h3>
 <p style="margin:0;font-size:14.5px;line-height:1.9;color:#374151;">
-      可先預覽、修改要分享的摘要或全文，留下稱呼和電話或 LINE ID，確認後再送交律師團隊。</p>
+      你可以先把 AI 生成的內容存成 PDF 或截圖留存，作為之後和律師討論的基礎。若希望由律師進一步協助，
+      可透過頁面上的「發送給律師諮詢」或其他聯繫入口，將案件摘要與你的聯絡方式一起送出，
+      由律師再與你確認事實及後續法律策略。
     </p>
 </div>
 <p style="margin:18px 0 0;font-size:13.5px;line-height:1.8;color:#6B7280;">
@@ -177,26 +158,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ，閱讀與離婚、車禍、借貸、租賃、勞資相關的延伸文章。
   </p>
 </section>
-<dialog id="lawyerModal" aria-labelledby="shareTitle">
-  <form id="shareForm" method="dialog">
-    <h2 id="shareTitle" tabindex="-1" autofocus>預覽給律師的內容</h2>
-    <p>以下文字與聯絡資料將交給 LawAI 法詢合作律師團隊，供評估與聯繫。送出前可刪改，請移除不必要的個資。送出免費，後續諮詢或委任費用請另行確認。</p>
-    <label for="shareScope">分享範圍</label>
-    <select id="shareScope"><option value="summary">僅案件摘要</option><option value="full">完整意見書</option></select>
-    <label for="shareText">要分享的內容</label>
-    <textarea id="shareText" rows="5" required></textarea>
-    <label for="shareQuestion">最想問律師的事（可修改或清空）</label>
-    <textarea id="shareQuestion" rows="2"></textarea>
-    <label for="userName">稱呼（必填，可用暱稱）</label>
-    <input id="userName" required maxlength="60" autocomplete="nickname">
-    <p id="contactHint" role="status">聯絡電話或 LINE ID 擇一填寫即可。</p>
-    <label for="userPhone">聯絡電話</label><input id="userPhone" type="tel" autocomplete="tel">
-    <label for="userLine">LINE ID</label><input id="userLine" maxlength="80">
-    <label class="share-confirm"><input type="checkbox" id="shareConsent" required>我同意將以上內容與聯絡資料送交律師團隊。</label>
-    <div class="share-buttons"><button type="button" onclick="closeModal()">取消</button><button id="shareSubmit" type="submit">確認送出</button></div>
-  </form>
-</dialog>
-<div id="sendStatus" role="status" hidden></div>
+<!-- 彈出式表單 Modal -->
+<div id="lawyerModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.4); z-index:1000;">
+<div style="background:white; width:90%; max-width:400px; margin:6% auto; padding:24px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.3); position:relative;">
+<h2 style="margin-top:0; color:#004B6B;">📨 填寫聯絡資訊</h2>
+<div id="contactHint" style="margin:8px 0 14px; padding:10px 12px; background:#F3F9FC; color:#004B6B; border:1px solid rgba(0,75,107,.15); border-radius:10px; font-size:14px;">
+  必填：<strong>稱呼</strong> ＋ <strong>（聯絡電話 或 LINE ID 擇一）</strong>
+</div>
+<label>您怎麼稱呼？ <span class="hint-30">（姓或暱稱）</span></label><input id="userName" style="width:100%; padding:8px; margin-bottom:12px;" type="text" placeholder="請輸入"/>
+<label>聯絡電話： <span class="hint-30">（或與 LINE 擇一）</span></label><input id="userPhone" style="width:100%; padding:8px; margin-bottom:12px;" type="text" placeholder="請輸入"/>
+<label>LINE ID： <span class="hint-30">（或與電話擇一）</span></label><input id="userLine" style="width:100%; padding:8px; margin-bottom:16px;" type="text" placeholder="請輸入"/>
+<div style="text-align:right;">
+<button onclick="closeModal()" style="background:#ccc; color:#333; margin-right:8px;">取消</button>
+<button onclick="submitToLawyer()">確認送出</button>
+</div>
+<!-- 建議發送給律師諮詢：觸底後彈出提示 -->
+
+</div>
+</div><div id="suggestLawyerPrompt" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.35); z-index:1001;">
+<div style="background:#ffffff; width:90%; max-width:380px; margin:120px auto 0; border-radius:20px; padding:22px 20px 20px; box-shadow:0 10px 30px rgba(0,0,0,0.25);">
+<h2 style="margin:0 0 10px; font-size:18px; color:#004B6B;">已完成 AI 諮詢，建議發送給律師</h2>
+<p style="margin:0 0 10px; font-size:14px; line-height:1.8; color:#374151;">
+      你已經完成一份相當完整的案件整理與 AI 法律模擬建議。接下來，可以把這份內容交給真正的律師協助評估。
+    </p>
+<p style="margin:0 0 14px; font-size:13px; line-height:1.7; color:#6B7280;">
+      按下「免費發送律師諮詢」，系統會把你剛剛的案件摘要與模擬意見一併整理給律師，你就不需要再從頭費力重講一遍，律師也能更快掌握重點、協助規劃下一步。
+    </p>
+<div style="text-align:right; margin-top:4px;">
+<button class="suggest-btn suggest-secondary" onclick="closeSuggestPrompt()">暫時不用</button>
+<button class="suggest-btn suggest-primary cta-breath" onclick="goToLawyerFromPrompt()">📨 免費發送律師諮詢</button>
+</div>
+</div>
+</div>
+<div id="sendStatus" style="display:none;position:fixed;bottom:20px;right:20px;background:#e0f7fa;padding:10px 20px;border-radius:10px;box-shadow:0 0 5px #999;font-weight:bold;z-index:9999;">
+📨 發送中，請稍候...
+</div>
 <!-- AI Disclaimer Modal -->
 <div id="aiDisclaimerModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.4); z-index:9999;">
 <div style="background:white; width:90%; max-width:460px; margin:6% auto; padding:24px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.3); position:relative; font-family:'Noto Sans TC', sans-serif;">
@@ -210,7 +206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </p>
 <div style="text-align:right; margin-top:20px;">
 <button onclick="document.getElementById('aiDisclaimerModal').style.display='none'" style="padding:8px 16px; background:#ccc; color:#333; border:none; border-radius:8px; font-weight:bold;">取消</button>
-<button onclick="proceedToGenerateOpinion()" style="padding:8px 16px; background:#004B6B; color:white; border:none; border-radius:8px; font-weight:bold;">確認並生成意見書</button>
+<button onclick="proceedToGenerateOpinion()" style="padding:8px 16px; background:#004B6B; color:white; border:none; border-radius:8px; font-weight:bold;">確認繼續</button>
 </div>
 </div>
 </div>
@@ -232,6 +228,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="nonLegalModalActions">
 <button class="nl-btn secondary" onclick="focusFirstInput()">改寫問題</button>
 <button class="nl-btn primary" onclick="closeNonLegalModal()">知道了</button>
+</div>
+</div>
+</div>
+<!-- LINE 綁定 Modal（加入 LINE 後才可開始分析） -->
+<div id="lineBindOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:10001; backdrop-filter:blur(2px);">
+<div style="background:#fff; width:90%; max-width:420px; margin:10% auto; padding:24px; border-radius:16px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,0.2); border:1px solid rgba(0,75,107,.12);">
+<div style="display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; background:rgba(0,75,107,.08); color:#004B6B; font-size:13px; font-weight:800; margin-bottom:12px;">案件整理完成</div>
+<h2 style="color:#004B6B; margin-top:0; margin-bottom:10px; line-height:1.45;">📲 已完成案件整理</h2>
+<p style="line-height:1.85; font-size:16px; color:#333; margin: 0 0 8px; font-weight:700;">
+      下一步：讓律師可以即時通知你案件結果
+    </p>
+<p style="line-height:1.8; font-size:15px; color:#4B5563; margin: 0 0 2px;">
+      請先加入官方 LINE，後續若有案件回覆、補件提醒或律師通知，你會更快收到消息。
+    </p>
+<a href="https://line.me/R/ti/p/@621sbqlu" id="lineAddLink" rel="noopener" style="display:block; margin:18px auto; padding:13px 12px; background:#00c300; color:#fff; font-weight:bold; border-radius:12px; text-decoration:none; width:84%; box-shadow:0 8px 18px rgba(0,195,0,.18);" target="_blank">
+       立即加入 LINE
+    </a>
+<div style="font-size:13px; color:#6B7280; margin-top:8px; line-height:1.7;">（電腦請用手機掃描加入，或點擊上方按鈕於手機中開啟）</div>
+<div style="margin-top:18px;">
+<button onclick="proceedAfterLine()" style="padding:10px 18px; background:#004B6B; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer; min-width:180px;">
+        ✅ 我已加入，繼續查看
+      </button>
 </div>
 </div>
 </div>
@@ -263,6 +281,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </div>
-<script src="aireport.js?v=brief-20261218"></script>
+<script src="aireport.js?v=opinion60"></script>
 </body>
 </html>
