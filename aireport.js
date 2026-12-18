@@ -1468,6 +1468,7 @@ function escapeHtml(str){
 
 
 async function generateFinalOpinion() {
+  if (opinionPending || window.__pendingOpinionGeneration) return;
   // 新流程：先要求加入 LINE，再生成法律意見書
   window.__pendingOpinionGeneration = true;
   showLineBindModal();
@@ -1502,7 +1503,7 @@ async function continueGenerateOpinionAfterLine(){
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
-    });
+    }, 150000); // Allow one queued 60s request plus the generation deadline.
 
     if (!res.ok) {
       throw new Error("後端回應錯誤：" + res.status);
@@ -1540,7 +1541,15 @@ async function continueGenerateOpinionAfterLine(){
     setProgress(3, "✅ 法律意見書已完成！");
     armSuggestAfterOpinion();
   } catch (err) {
-    showError("生成法律意見書時發生錯誤，請重新嘗試。");
+    if (err.message === "HTTP 504") {
+      showError("法律意見書生成逾時，已保留本頁回答。請稍後再試。");
+      const retry = document.createElement("button");
+      retry.textContent = "重試生成";
+      retry.onclick = continueGenerateOpinionAfterLine;
+      stepContainer.querySelector(".buttons").prepend(retry);
+    } else {
+      showError("未取得法律意見書，請稍後確認處理結果，請勿連續送出。");
+    }
     console.error(err);
   } finally {
     opinionPending = false;
