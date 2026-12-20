@@ -63,6 +63,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script src="lawai_config.js" defer></script>
 <script src="lawai_runtime.js" defer data-page="p002"></script>
+<style id="line-completion-cta-style">
+/* Scoped to the case-completion LINE gate only. */
+#lineBindOverlay{position:fixed;inset:0;z-index:10001;overflow:auto;overscroll-behavior:contain;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#fdfdfe 0%,#eaf0f8 56%,#f5f7fb 100%);font-family:'Noto Sans TC',sans-serif;color:#173c55;}
+#lineBindOverlay,#lineBindOverlay *{box-sizing:border-box;}
+#lineBindOverlay .lc-backdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;}
+#lineBindOverlay .lc-stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vh,26px) 16px;}
+#lineBindOverlay .lc-card{font-size:clamp(14px,min(1.6vw,2.16vh),25px);width:32em;max-width:100%;padding:1.3em 2.75em 2.55em;text-align:center;border-radius:2.35em;border:1px solid rgba(255,255,255,.96);background:linear-gradient(148deg,rgba(255,255,255,.94),rgba(250,252,255,.85) 50%,rgba(255,255,255,.98));box-shadow:0 1.25em 2.1em rgba(70,112,158,.24),0 .15em .6em rgba(108,148,185,.1),inset 0 1px 4px #fff;}
+#lineBindOverlay .lc-status{display:inline-flex;align-items:center;justify-content:center;gap:.57em;margin:0 auto .38em;padding:.28em 1.12em;border-radius:999px;background:linear-gradient(100deg,#dceefa,#eaf1f9);font-size:1.05em;font-weight:700;line-height:1.55;color:#114663;}
+#lineBindOverlay .lc-check{width:1.35em;height:1.35em;flex:0 0 1.35em;display:block;}
+#lineBindOverlay .lc-hero{width:12.6em;max-width:70%;height:6.85em;display:block;margin:0 auto .35em;overflow:visible;}
+#lineBindOverlay .lc-title{display:flex;align-items:center;justify-content:center;gap:.48em;margin:0 0 .33em;font-family:inherit;font-size:2.34em;line-height:1.45;font-weight:900;letter-spacing:.015em;color:#203e53;white-space:nowrap;}
+#lineBindOverlay .lc-title::before,#lineBindOverlay .lc-title::after{content:'';height:2px;width:.72em;flex:0 1 .72em;background:linear-gradient(90deg,transparent,#91c2e1,transparent);}
+#lineBindOverlay .lc-next{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.38em .45em;margin:0 0 .8em;border-radius:999px;background:linear-gradient(90deg,#e1f1fb,#edf5fa,#eef2f6);font-size:1.06em;font-weight:700;line-height:1.5;color:#174760;}
+#lineBindOverlay .lc-scale{width:1.5em;height:1.5em;flex:0 0 1.5em;}
+#lineBindOverlay .lc-description{margin:0 auto 1.37em;font-size:1.02em;font-weight:400;letter-spacing:.035em;line-height:1.65;color:#525b63;}
+#lineBindOverlay .lc-action{display:flex;align-items:center;justify-content:center;gap:.66em;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.25;letter-spacing:.01em;transition:filter .15s ease,box-shadow .15s ease;box-sizing:border-box;}
+#lineBindOverlay #lineAddLink{width:100%;min-height:2.8em;margin:0 auto;padding:.47em .5em;background:linear-gradient(170deg,#84d544 0%,#38b42b 40%,#149d14 80%,#128f13 100%);border:1px solid #8bdb6d;border-radius:999px;color:#fff;font-size:1.58em;font-weight:900;box-shadow:0 .5em .95em rgba(44,177,49,.24),inset 0 2px 3px rgba(255,255,255,.44);text-shadow:0 1px 2px rgba(0,87,24,.17);}
+#lineBindOverlay .lc-line-icon{width:1.55em;height:1.55em;flex:0 0 1.55em;}
+#lineBindOverlay .lc-separator{height:1.1em;width:1px;background:rgba(255,255,255,.3);}
+#lineBindOverlay .lc-chevron{width:.55em;height:.78em;flex:0 0 .55em;}
+#lineBindOverlay .lc-hint{margin:1.12em auto 1.6em;font-size:.85em;line-height:1.65;color:#505961;}
+#lineBindOverlay .lc-continue{width:86%;min-height:2.8em;margin:0 auto;padding:.52em .55em;border:1px solid #a8c5dd;border-radius:999px;background:linear-gradient(155deg,#fff 0%,#e7f2fb 100%);color:#124764;font-size:1.22em;font-weight:800;box-shadow:0 .5em .9em rgba(71,127,174,.19),inset 0 1px 2px #fff;}
+#lineBindOverlay .lc-continue .lc-check{width:1.35em;height:1.35em;flex-basis:1.35em;}
+#lineBindOverlay .lc-action:hover{filter:brightness(1.035);}
+#lineBindOverlay .lc-action:focus-visible{outline:3px solid #125c91;outline-offset:4px;}
+@media(max-width:600px){
+ #lineBindOverlay .lc-stage{padding:14px 12px;}
+ #lineBindOverlay .lc-card{font-size:clamp(12px,3.5vw,17px);padding:1.3em 1.15em 1.9em;border-radius:1.8em;}
+ #lineBindOverlay .lc-title{font-size:2.02em;gap:.28em;}
+ #lineBindOverlay .lc-next{font-size:1em;padding:.48em .6em;}
+ #lineBindOverlay .lc-description{font-size:1.07em;}
+ #lineBindOverlay #lineAddLink{font-size:1.52em;min-height:52px;}
+ #lineBindOverlay .lc-hint{font-size:.88em;}
+ #lineBindOverlay .lc-continue{width:92%;min-height:46px;font-size:1.2em;}
+}
+@media(max-height:480px) and (min-width:601px){#lineBindOverlay .lc-stage{align-items:flex-start;}}
+@media(prefers-reduced-motion:reduce){#lineBindOverlay .lc-action{transition:none;}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -232,24 +270,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 <!-- LINE 綁定 Modal（加入 LINE 後才可開始分析） -->
-<div id="lineBindOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:10001; backdrop-filter:blur(2px);">
-<div style="background:#fff; width:90%; max-width:420px; margin:10% auto; padding:24px; border-radius:16px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,0.2); border:1px solid rgba(0,75,107,.12);">
-<div style="display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; background:rgba(0,75,107,.08); color:#004B6B; font-size:13px; font-weight:800; margin-bottom:12px;">案件整理完成</div>
-<h2 style="color:#004B6B; margin-top:0; margin-bottom:10px; line-height:1.45;">📲 已完成案件整理</h2>
-<p style="line-height:1.85; font-size:16px; color:#333; margin: 0 0 8px; font-weight:700;">
-      下一步：讓律師可以即時通知你案件結果
-    </p>
-<p style="line-height:1.8; font-size:15px; color:#4B5563; margin: 0 0 2px;">
-      請先加入官方 LINE，後續若有案件回覆、補件提醒或律師通知，你會更快收到消息。
-    </p>
-<a href="https://line.me/R/ti/p/@621sbqlu" id="lineAddLink" rel="noopener" style="display:block; margin:18px auto; padding:13px 12px; background:#00c300; color:#fff; font-weight:bold; border-radius:12px; text-decoration:none; width:84%; box-shadow:0 8px 18px rgba(0,195,0,.18);" target="_blank">
-       立即加入 LINE
-    </a>
-<div style="font-size:13px; color:#6B7280; margin-top:8px; line-height:1.7;">（電腦請用手機掃描加入，或點擊上方按鈕於手機中開啟）</div>
-<div style="margin-top:18px;">
-<button onclick="proceedAfterLine()" style="padding:10px 18px; background:#004B6B; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer; min-width:180px;">
-        ✅ 我已加入，繼續查看
-      </button>
+<div id="lineBindOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="lcTitle" aria-describedby="lcDescription">
+<svg class="lc-backdrop" viewBox="0 0 1408 1056" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lcWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".48" stop-color="#d7e6f7"/><stop offset="1" stop-color="#bcd0e9"/></linearGradient></defs><path d="M0 854 Q122 750 240 830 T525 1000 L350 1056 H0Z" fill="url(#lcWave)" opacity=".73" stroke="#fff" stroke-width="2"/><path d="M0 990 Q140 866 282 906 T560 1056 H0Z" fill="#f6f9fd" opacity=".9" stroke="#fff" stroke-width="2"/><path d="M1040 0 H1408 V250 Q1310 186 1180 263 T1030 212 Q1200 85 1240 0Z" fill="url(#lcWave)" opacity=".9" stroke="#fff" stroke-width="2"/><path d="M1090 210 Q1240 180 1304 110 T1408 39 V0 H1242 Q1205 100 1090 210Z" fill="#f7faff" opacity=".83" stroke="#fff" stroke-width="2"/></svg>
+<div class="lc-stage">
+<div class="lc-card">
+<div class="lc-status"><svg class="lc-check" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lcGreenStatus" x2="0.25" y2="1"><stop stop-color="#76d8a0"/><stop offset="1" stop-color="#23aa78"/></linearGradient></defs><circle cx="20" cy="20" r="19.5" fill="url(#lcGreenStatus)" stroke="#fff" stroke-opacity=".5"/><path d="m11 20 6 6 12-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>案件整理完成</span></div>
+<svg class="lc-hero" viewBox="0 0 340 188" aria-hidden="true">
+<defs>
+<linearGradient id="lcFolder" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#bcecfb"/><stop offset="1" stop-color="#60b0e1"/></linearGradient>
+<linearGradient id="lcPage" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dceefb"/></linearGradient>
+<linearGradient id="lcPageSide" x2=".65" y2="1"><stop stop-color="#d7eefb"/><stop offset="1" stop-color="#8bc2e1"/></linearGradient>
+<linearGradient id="lcBlueMark" x2=".8" y2="1"><stop stop-color="#b2e1f6"/><stop offset="1" stop-color="#74bce4"/></linearGradient>
+<linearGradient id="lcHeroCheck" x2=".4" y2="1"><stop stop-color="#80dfa7"/><stop offset="1" stop-color="#22ad78"/></linearGradient>
+<filter id="lcShadow" x="-50%" y="-50%" width="210%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#5793c3" flood-opacity=".28"/></filter>
+</defs>
+<ellipse cx="177" cy="155" rx="100" ry="15" fill="#9fc6e6" opacity=".25"/>
+<path d="M21 105 C36 79 113 54 207 47 C274 42 319 56 321 77 C324 99 264 134 187 153 C92 176 14 163 19 131" fill="none" stroke="#a2d6f0" stroke-width="2" opacity=".7"/>
+<g filter="url(#lcShadow)">
+<path d="M142 36 L218 13 Q236 9 239 30 L247 57 L270 54 Q292 53 290 79 L276 153 Q273 173 252 174 L151 168 Q132 166 133 145Z" fill="url(#lcFolder)" opacity=".88"/>
+<path d="M150 48 L235 56 Q248 58 246 73 L232 157 Q230 170 214 168 L130 160 Q115 158 118 142Z" fill="#89c8ec" opacity=".65"/>
+<g transform="rotate(8 162 103)">
+<rect x="82" y="43" width="131" height="122" rx="22" fill="url(#lcPageSide)"/>
+<rect x="77" y="38" width="131" height="122" rx="21" fill="url(#lcPage)" stroke="#fff" stroke-opacity=".85"/>
+<g fill="url(#lcBlueMark)"><circle cx="106" cy="70" r="7"/><rect x="122" y="65.5" width="66" height="9" rx="4.5"/><circle cx="106" cy="97" r="7"/><rect x="122" y="92.5" width="59" height="9" rx="4.5"/><circle cx="106" cy="124" r="7"/><rect x="122" y="119.5" width="55" height="9" rx="4.5"/></g>
+</g>
+<circle cx="232" cy="137" r="33" fill="url(#lcHeroCheck)" stroke="#f3fff9" stroke-width="2.7"/>
+<path d="m216 137 11 10 20-21" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M19 131 C9 157 45 174 120 164" fill="none" stroke="#91c9ea" stroke-width="2" opacity=".65"/>
+</svg>
+<h2 class="lc-title" id="lcTitle">已完成案件整理</h2>
+<div class="lc-next"><svg class="lc-scale" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v35m-9 3h18M8 15 24 9l16 6M10 15l-7 17h14L10 15Zm28 0-7 17h14l-7-17Z"/><path d="M3 32q7 9 14 0m14 0q7 9 14 0"/></svg><span>下一步：讓律師可以即時通知你案件結果</span></div>
+<p class="lc-description" id="lcDescription">請先加入官方 LINE，後續若有案件回覆、補件提醒或律師通知，你會更快收到消息。</p>
+<a class="lc-action" href="https://line.me/R/ti/p/@621sbqlu" id="lineAddLink" rel="noopener" target="_blank"><svg class="lc-line-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M32 4C15 4 3 15 3 29c0 12 10 22 24 24l2 1v7c0 2 2 2 4 1 8-4 18-12 23-18 4-5 5-10 5-15C61 15 49 4 32 4Z"/><text x="32" y="35" text-anchor="middle" font-size="18" font-family="Arial,sans-serif" font-weight="900" fill="#229d28">LINE</text></svg><span class="lc-separator" aria-hidden="true"></span><span>立即加入 LINE</span><svg class="lc-chevron" viewBox="0 0 16 24" aria-hidden="true"><path d="m4 3 8 9-8 9" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="lc-hint">（電腦請用手機掃描加入，或點擊上方按鈕於手機中開啟）</p>
+<button type="button" class="lc-action lc-continue" onclick="proceedAfterLine()"><svg class="lc-check" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lcBlueStatus" x2="0.25" y2="1"><stop stop-color="#8bbce0"/><stop offset="1" stop-color="#538cb8"/></linearGradient></defs><circle cx="20" cy="20" r="19.5" fill="url(#lcBlueStatus)" stroke="#fff" stroke-opacity=".5"/><path d="m11 20 6 6 12-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>我已加入，繼續查看</span><svg class="lc-chevron" viewBox="0 0 16 24" aria-hidden="true"><path d="m4 3 8 9-8 9" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 </div>
 </div>
