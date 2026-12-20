@@ -65,9 +65,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="lawai_runtime.js" defer data-page="p002"></script>
 <style id="line-completion-cta-style">
 /* Scoped to the case-completion LINE gate only. */
-#lineBindOverlay{position:fixed;inset:0;z-index:10001;overflow:auto;overscroll-behavior:contain;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#fdfdfe 0%,#eaf0f8 56%,#f5f7fb 100%);font-family:'Noto Sans TC',sans-serif;color:#173c55;}
+#lineBindOverlay{position:fixed;inset:0;z-index:10001;overflow:auto;overscroll-behavior:contain;background:rgba(0,0,0,0.45);backdrop-filter:blur(2px);font-family:'Noto Sans TC',sans-serif;color:#173c55;}
 #lineBindOverlay,#lineBindOverlay *{box-sizing:border-box;}
-#lineBindOverlay .lc-backdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;}
 #lineBindOverlay .lc-stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vh,26px) 16px;}
 #lineBindOverlay .lc-card{font-size:clamp(14px,min(1.6vw,2.16vh),25px);width:32em;max-width:100%;padding:1.3em 2.75em 2.55em;text-align:center;border-radius:2.35em;border:1px solid rgba(255,255,255,.96);background:linear-gradient(148deg,rgba(255,255,255,.94),rgba(250,252,255,.85) 50%,rgba(255,255,255,.98));box-shadow:0 1.25em 2.1em rgba(70,112,158,.24),0 .15em .6em rgba(108,148,185,.1),inset 0 1px 4px #fff;}
 #lineBindOverlay .lc-status{display:inline-flex;align-items:center;justify-content:center;gap:.57em;margin:0 auto .38em;padding:.28em 1.12em;border-radius:999px;background:linear-gradient(100deg,#dceefa,#eaf1f9);font-size:1.05em;font-weight:700;line-height:1.55;color:#114663;}
@@ -271,7 +270,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <!-- LINE 綁定 Modal（加入 LINE 後才可開始分析） -->
 <div id="lineBindOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="lcTitle" aria-describedby="lcDescription">
-<svg class="lc-backdrop" viewBox="0 0 1408 1056" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lcWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".48" stop-color="#d7e6f7"/><stop offset="1" stop-color="#bcd0e9"/></linearGradient></defs><path d="M0 854 Q122 750 240 830 T525 1000 L350 1056 H0Z" fill="url(#lcWave)" opacity=".73" stroke="#fff" stroke-width="2"/><path d="M0 990 Q140 866 282 906 T560 1056 H0Z" fill="#f6f9fd" opacity=".9" stroke="#fff" stroke-width="2"/><path d="M1040 0 H1408 V250 Q1310 186 1180 263 T1030 212 Q1200 85 1240 0Z" fill="url(#lcWave)" opacity=".9" stroke="#fff" stroke-width="2"/><path d="M1090 210 Q1240 180 1304 110 T1408 39 V0 H1242 Q1205 100 1090 210Z" fill="#f7faff" opacity=".83" stroke="#fff" stroke-width="2"/></svg>
 <div class="lc-stage">
 <div class="lc-card">
 <div class="lc-status"><svg class="lc-check" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lcGreenStatus" x2="0.25" y2="1"><stop stop-color="#76d8a0"/><stop offset="1" stop-color="#23aa78"/></linearGradient></defs><circle cx="20" cy="20" r="19.5" fill="url(#lcGreenStatus)" stroke="#fff" stroke-opacity=".5"/><path d="m11 20 6 6 12-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>案件整理完成</span></div>
