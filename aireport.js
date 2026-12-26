@@ -1016,11 +1016,11 @@ function showLoading(message) {
   stopVoiceDictation(true);
   if (!stepContainer) return;
 
-  // 第一次釐清問題讀秒 12 秒、第二次意見書讀秒 18 秒。這是進度提示，非保證 API 完成時間。
+  // 第一次釐清問題讀秒 8 秒、第二次意見書讀秒 18 秒。這是進度提示，非保證 API 完成時間。
   let sec = 8;
   const msg = String(message || "");
   if (msg.includes("釐清問題")) {
-    sec = 12;
+    sec = 8;
   } else if (msg.includes("法律意見書")) {
     sec = 18;
   }
