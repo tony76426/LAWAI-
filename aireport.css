@@ -1270,7 +1270,7 @@ body.report-mode .law-report .report-decoration {top: 9px; left: 13%;}
 /* 四章標題、文字、麥克風與 12/18 秒倒數維持 V2.3。 */
 @media (max-width: 620px) {
   body.report-mode .wrapper {
-    margin: 68px auto 20px !important;
+    margin: 44px auto 20px !important;
     padding: 9px !important;
   }
   body.report-mode .law-report {
@@ -1486,7 +1486,7 @@ body.report-mode .law-report .report-actions .report-action > p {
 }
 /* 下載匯出為自動產生 PDF；不要讓瀏覽器執行列印對話框。 */
 
-/* V3.2｜採用中等緊湊版：桌面與手機三題追問縮小上下行距，字體與編號水平距離保持不變。 */
+/* V3.3｜三題自然問句：取消子題編號及其縮排，保持現有字級。 */
 #step-container .followup-question {
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   letter-spacing:0;
@@ -1499,15 +1499,8 @@ body.report-mode .law-report .report-actions .report-action > p {
   overflow-wrap:anywhere;
 }
 #step-container .followup-question-row {
-  display:grid;
-  grid-template-columns:max-content minmax(0, 1fr);
-  column-gap:4px;
-  align-items:start;
-}
-#step-container .followup-question-num {
-  color:var(--primary);
-  font-weight:700!important;
-  white-space:nowrap;
+  display:block;
+  min-width:0;
 }
 #step-container .followup-question-text,
 #step-container .followup-question strong,
@@ -1518,5 +1511,4 @@ body.report-mode .law-report .report-actions .report-action > p {
 }
 @media (max-width:620px) {
   #step-container .followup-question {gap:8px;line-height:1.65;margin-top:15px;}
-  #step-container .followup-question-row {grid-template-columns:max-content minmax(0,1fr);}
 }
