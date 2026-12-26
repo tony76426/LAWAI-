@@ -1238,18 +1238,20 @@ renderCaseSummary();
 【你的任務】
 請設計「3 組追問」，每一組必須包含：
 
-一、主問題＋恰好兩個子問題（共 3 行）
-第 1 行：本組要釐清的核心重點。
-第 2 行：子問題（1）。
-第 3 行：子問題（2）。
-※ 子問題不得超過 2 題。
-※ 三行請使用換行字元分隔，不要自行加編號；畫面會統一以「（一）（二）（三）」顯示。
+一、每組是一個自然連貫的問題，最多包含兩個相關問句（共 1～2 行）
+第 1 行：直接提出最重要的具體問題，以問號結尾。
+第 2 行：必要時再補充一個與第一句直接相關的短問句，以問號結尾；若無必要就省略。
+※ 固定三組，全部合計最多六個問句。不得再加主題句、第三個問句、子題編號、星號或其他 Markdown 符號。
+※ 每組合計以 40～60 字為原則，最多 80 字；簡單問題可更短。用自然、簡明、容易回答的臺灣口語，不使用冗長的法律術語或一連串細節。
+※ 如有第二句，請以 JSON 字串中的換行跳脫字元分隔。不得在同一句內堆疊多個獨立問題。
+※ 原始描述或已確認補充中已回答的事實不再重問；優先釐清會實際影響法律判斷的未知事項。
+※ 例如：遭法院拍賣的是您的土地持分，還是其他共有人持分？下一行：目前拍賣程序進行到哪個階段？
 
 二、對應的 3 個情境式回答選項（皆為「第一人稱敘述句」，不能是問句）
 1. 每個選項至少 80 字、最多 100 字，聚焦已知人物、行為、爭議及目前處理情況；時間區段、金額、對象等細節，只有使用者已提供時才能寫成確定事實。資訊不足時，以「可能」「尚待確認」標明待釐清事項，絕不可虛構具體數字或事件。
 2. 不得使用「通常」「一般來說」「很多人」「常見情況」等抽象概括語。
 3. 不得將使用者未提及的情節當作既定事實。若使用者描述簡略，可以在原有案件人物、爭議關係及事件脈絡內，提出三種合理的可能分支，協助使用者辨認自己的情況；每種分支只是待確認情境，不得自創無關人物、動機、地點或具體經過。
-4. 三個選項之間必須呈現「不同的事實組合」或「不同的處理策略」，不可只改幾個字。
+4. 三個選項之間必須呈現「不同的事實組合」或「不同的處理策略」，不可只改幾個字。若本組有兩個問句，選項應盡量同時涵蓋兩個詢問重點；無法確認的部分明確保留未知，不得代替用戶作答。
 
 三、追問層次設定（請內化於問題設計中，不要明寫在文字裡）
 第 1 組追問：偏重「事實釐清」，聚焦時間、地點、流程、金額與證據。
@@ -1268,9 +1270,9 @@ renderCaseSummary();
 {
   "status": "法律問題",
   "questions": [
-    { "q": "主問題＋兩個子問題（以換行分隔）", "options": ["選項1","選項2","選項3"] },
-    { "q": "主問題＋兩個子問題（以換行分隔）", "options": ["選項1","選項2","選項3"] },
-    { "q": "主問題＋兩個子問題（以換行分隔）", "options": ["選項1","選項2","選項3"] }
+    { "q": "一個自然問句，必要時換行補充第二個短問句", "options": ["選項1","選項2","選項3"] },
+    { "q": "一個自然問句，必要時換行補充第二個短問句", "options": ["選項1","選項2","選項3"] },
+    { "q": "一個自然問句，必要時換行補充第二個短問句", "options": ["選項1","選項2","選項3"] }
   ]
 }
 `;
@@ -1309,7 +1311,7 @@ renderCaseSummary();
 
     if (payload.status === "法律問題" && Array.isArray(payload.questions) && payload.questions.length === 3) {
       followups = payload.questions.map(item => ({
-        q: cleanPunct(String(item.q || "").trim()),
+        q: normalizeFollowupQuestion(cleanPunct(String(item.q || "").trim())),
         options: enforceOptionLengths(Array.isArray(item.options) ? item.options.map(t => String(t || "").trim()) : [])
       }));
 
@@ -1333,21 +1335,19 @@ renderCaseSummary();
   }
 }
 
-// V3.0：三段動態追問由前端統一加上「（一）（二）（三）」；不改動送往後端的原始題目。
-function renderNumberedFollowupQuestion(question) {
-  const raw = String(question || "").replace(/\*\*|__/g, "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/\r\n?/g, "\n");
-  let lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
-  // 少數模型未按要求輸出換行時，僅在恰有三句時進行保守切分。
-  if (lines.length === 1) {
-    const sentences = (raw.match(/[^。！？!?]+[。！？!?]?/g) || []).map(s => s.trim()).filter(Boolean);
-    if (sentences.length === 3) lines = sentences;
-  }
-  const numerals = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
-  return lines.map((line, i) => {
-    const cleaned = line.replace(/^\s*(?:(?:（[一二三四五六七八九十\d]+）|\([一二三四五六七八九十\d]+\)|[一二三四五六七八九十\d]+[、.．])\s*)+/u, "").trim();
-    const numeral = numerals[i] || String(i + 1);
-    return `<div class="followup-question-row" role="listitem"><span class="followup-question-num" aria-hidden="true">（${numeral}）</span><span class="followup-question-text">${escapeHtml(cleaned || line)}</span></div>`;
-  }).join("");
+// V3.3：每階段顯示一個自然問題，至多兩個問句，不加子題編號。
+function normalizeFollowupQuestion(question) {
+  const raw = String(question || "").replace(/\*+|__/g, "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/\r\n?/g, "\n");
+  const lines = raw.split(/\n+/).map(line => line.trim().replace(/^\s*(?:(?:（[一二三四五六七八九十\d]+）|\([一二三四五六七八九十\d]+\)|[一二三四五六七八九十\d]+[、.．]|[-•])\s*)+/u, "").trim()).filter(Boolean);
+  const joined = lines.join("\n");
+  const sentences = (joined.match(/[^？?\n]+[？?]?/g) || []).map(line => line.trim()).filter(Boolean);
+  const questions = sentences.filter(line => /[？?]$/.test(line));
+  return (questions.length ? questions : sentences).slice(0, 2).join("\n");
+}
+
+function renderFollowupQuestion(question) {
+  return normalizeFollowupQuestion(question).split("\n").filter(Boolean)
+    .map(line => '<div class="followup-question-row"><span class="followup-question-text">' + escapeHtml(line) + '</span></div>').join("");
 }
 
 function renderFollowupStep() {
@@ -1390,7 +1390,7 @@ const opts = (item.options.length ? item.options : ["（選項1）","（選項2�
         邏輯判斷層：${layerLabel(getLayerForFollowup(idx))}
       </span>
     </div>
-    <div class="followup-question" role="list">${renderNumberedFollowupQuestion(item.q)}</div>
+    <div class="followup-question">${renderFollowupQuestion(item.q)}</div>
 
     <div class="opt-custom">
       <div style="font-weight:700; color:var(--primary); margin:16px 0 8px;">
