@@ -371,6 +371,27 @@
       {title:'有利論述',text:'目前尚缺可核實的法律分析內容，不能據此確認對哪一方有利。'},
       {title:'待釐清問題',text:'應進一步核對案件事實、證據及適用法規。'}
     ],'report-legal-points');
+    // 新版逐爭點回答須保持問題與理由相連，避免再拆成有利及待釐清兩類。
+    const issuePattern = /^爭點\s*[0-9０-９一二三四五六七八九十]+\s*[（(](.+?)[）)]\s*[：:]\s*(.*)$/;
+    const issueRows = [];
+    let currentIssue = null;
+    for (const raw of plain(text).split('\n')) {
+      const line = raw.trim();
+      if (!line) continue;
+      const match = line.match(issuePattern);
+      if (match) {
+        currentIssue = {title:match[1], text:match[2]};
+        issueRows.push(currentIssue);
+      } else if (currentIssue) {
+        currentIssue.text += (currentIssue.text ? '\n' : '') + line;
+      } else {
+        issueRows.push({title:'補充分析', text:line});
+      }
+    }
+    if (currentIssue && issueRows.some(item => item.text.trim())) {
+      return numberedRows(issueRows,'report-legal-points') + lawCitations(text);
+    }
+    // 相容舊版後端或不符合新格式的回覆。
     const parts=subparts(text);
     const supporting=[]; const uncertain=[];
     const caution=/(尚未|尚待|待確認|待釐清|仍需|需要再|須進一步|無法確認|難以確認|不確定|資料不足|證據不足|欠缺|未檢索|未查核|尚不|無從|未進行|不提供|仍有爭議)/;
@@ -1491,6 +1512,7 @@ async function continueGenerateOpinionAfterLine(){
     const chosenScenario = (selectedScenario || customScenario || "").trim();
 
     const payload = {
+      initialQuestion: (initialQuestionText || "").trim(),
       chosenScenario,
       followups,
       answersMeta: (answersMeta || []).map(m => ({
@@ -1510,7 +1532,7 @@ async function continueGenerateOpinionAfterLine(){
     }
 
     const data = await res.json();
-    const opinion = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
+    const opinion = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").replace(/\*{2,}/g, "").trim();
 
     if (!opinion) {
       throw new Error("AI 回傳內容為空");
