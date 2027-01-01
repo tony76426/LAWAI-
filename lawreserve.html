@@ -837,6 +837,80 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="lawai_runtime.js" defer data-page="p007"></script>
 <link href="/lawai_header_premium.css?v=20261116-06" rel="stylesheet"/>
 <script defer src="/lawai_header_scroll.js?v=20261116-01"></script>
+<style>
+/* Reservation contact layout: fixed labels, flexible values, mobile spacing. */
+.reserve-contact-section .contact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.reserve-contact-section .contact-card { min-width: 0; }
+.reserve-contact-section .contact-info p {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0.65rem 0;
+  line-height: 1.65;
+}
+.reserve-contact-section .contact-info p > strong {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+.reserve-contact-section .contact-info p > :not(strong) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reserve-contact-section .contact-hours { white-space: nowrap; }
+.reserve-contact-section .contact-info .contact-email {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+.reserve-contact-section .contact-email a { font-size: 0.95em; }
+.reserve-contact-section .contact-info:last-child { margin-bottom: 0; }
+.reserve-contact-section .qr-code-container img {
+  width: min(100%, 180px);
+  height: auto;
+}
+@media (max-width: 768px) {
+  .reserve-contact-section { padding: 1rem; }
+  .reserve-contact-section .contact-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+  .reserve-contact-section .contact-header h2 {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    line-height: 1.45;
+  }
+  .reserve-contact-section .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+  }
+  .reserve-contact-section .contact-card {
+    padding: 1.15rem 1rem 1.15rem 1.2rem;
+  }
+  .reserve-contact-section .contact-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  .reserve-contact-section .contact-info { margin-bottom: 0.7rem; }
+  .reserve-contact-section .contact-info p { font-size: 1rem; }
+  .reserve-contact-section .qr-code-container { margin-top: 0.75rem; }
+  .reserve-floating-line {
+    width: 60px !important;
+    height: 60px !important;
+    right: 8px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+  .reserve-floating-line > div:first-child { font-size: 13px !important; }
+  .reserve-floating-line > div:last-child { font-size: 11px !important; }
+}
+@media (max-width: 340px) {
+  .reserve-contact-section .contact-info p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+</style>
 </head>
 <body>
 <header class="lawai-premium-header lawai-premium-page-header"><a aria-label="返回 LawAI 法詢首頁" class="logo-container" href="/"><img alt="LawAI 法詢" src="/homelogo.png"/></a>
@@ -896,7 +970,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- 品牌頭部 -->
 <!-- 主內容區 -->
 <div class="main-content">
-<div class="card animated">
+<div class="card animated reserve-contact-section">
 <div class="contact-header">
 <h2>👉 預約律師聯絡資訊</h2>
 </div>
@@ -906,11 +980,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="contact-info">
 <p><strong>手機：</strong><a href="tel:0939930160">0939-930-160</a></p>
 <p><strong>事務所：</strong><a href="tel:0222668879">(02)2266-8879</a></p>
-<p><strong>服務時間：</strong>週一至週五 9:00-18:00</p>
+<p><strong>服務時間：</strong><span>週一至週五 <span class="contact-hours">9:00–18:00</span></span></p>
 </div>
 <hr style="margin: 12px 0; border: none; border-top: 1px dashed rgba(0,75,107,0.2);"/>
 <div class="contact-info">
-<p><strong>電子信箱：</strong><a href="mailto:lawaiadvisor@gmail.com">lawaiadvisor@gmail.com</a></p>
+<p class="contact-email"><strong>電子信箱：</strong><a href="mailto:lawaiadvisor@gmail.com">lawaiadvisor@gmail.com</a></p>
 </div>
 </div>
 <div class="contact-card">
@@ -1109,7 +1183,7 @@ async function submitForm(event) {
   100% { transform: rotate(0deg); }
 }
 </style>
-<a href="https://line.me/R/ti/p/@621sbqlu" style="
+<a class="reserve-floating-line" href="https://line.me/R/ti/p/@621sbqlu" style="
   position: fixed;
   bottom: 20px;
   right: 10px;
